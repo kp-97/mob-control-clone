@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0f172a" />
+    <title>Mob Rush — Ad-Free</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas"></canvas>
+      <div id="hud" class="hud hidden">
+        <div class="hud-top">
+          <div class="pill level-pill">
+            <span class="label">LVL</span>
+            <span id="hud-level">1</span>
+          </div>
+          <div class="hud-center">
+            <div class="progress-bar">
+              <div id="hud-tower-fill" class="progress-fill"></div>
+            </div>
+            <div id="hud-stage-label" class="stage-label">ENEMY BASE</div>
+          </div>
+          <div class="hud-right">
+            <div class="pill coin-pill">
+              <span class="coin-dot"></span>
+              <span id="hud-coins">0</span>
+            </div>
+            <button id="btn-pause" class="icon-btn" aria-label="Pause">⏸</button>
+          </div>
+        </div>
+        <div class="hud-bottom-bar">
+          <div class="champ-wrap">
+            <div class="champ-label">
+              <span>CHAMPION</span>
+              <span id="hud-champ-pct">0%</span>
+            </div>
+            <div class="champ-bar">
+              <div id="hud-champ-fill" class="champ-fill"></div>
+            </div>
+          </div>
+          <button id="btn-champ" class="champ-btn" disabled>RELEASE</button>
+        </div>
+      </div>
+
+      <!-- Home / Armory Overlay -->
+      <div id="home-overlay" class="overlay">
+        <div class="home-card">
+          <div class="top-stats">
+            <div class="pill coin-pill big">
+              <span class="coin-dot"></span>
+              <span id="home-coins">0</span>
+            </div>
+            <div class="pill star-pill big">
+              <span>★</span>
+              <span id="home-stars">0</span>
+            </div>
+            <button id="btn-mute" class="icon-btn" aria-label="Toggle Sound">🔊</button>
+          </div>
+
+          <div class="title-block">
+            <div class="badge">100% AD-FREE</div>
+            <h1>MOB RUSH</h1>
+            <p class="subtitle">Level <span id="home-level">1</span> <span id="home-mode-tag"></span></p>
+          </div>
+
+          <div class="tabs">
+            <button class="tab-btn active" data-tab="upgrades">Upgrades</button>
+            <button class="tab-btn" data-tab="armory">Armory</button>
+          </div>
+
+          <div id="tab-upgrades" class="tab-panel active">
+            <div class="upgrade-grid" id="upgrade-list"></div>
+          </div>
+
+          <div id="tab-armory" class="tab-panel">
+            <div class="armory-section">
+              <div class="section-title">CANNON</div>
+              <div class="choice-row" id="cannon-choices"></div>
+            </div>
+            <div class="armory-section">
+              <div class="section-title">MOB SQUAD</div>
+              <div class="choice-row" id="mob-choices"></div>
+            </div>
+          </div>
+
+          <div class="play-actions">
+            <button id="btn-play" class="primary-btn">PLAY LEVEL 1</button>
+            <button id="btn-endless" class="secondary-btn">ENDLESS RUSH</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pause Overlay -->
+      <div id="pause-overlay" class="overlay hidden">
+        <div class="modal-card">
+          <h2>PAUSED</h2>
+          <div class="modal-actions">
+            <button id="btn-resume" class="primary-btn">RESUME</button>
+            <button id="btn-restart" class="secondary-btn">RESTART</button>
+            <button id="btn-quit" class="ghost-btn">HOME &amp; ARMORY</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Result Overlay -->
+      <div id="result-overlay" class="overlay hidden">
+        <div class="modal-card">
+          <div id="result-badge" class="badge">VICTORY</div>
+          <h2 id="result-title">BASE DESTROYED!</h2>
+          <div class="reward-box">
+            <div class="reward-row">
+              <span>Coins Earned</span>
+              <strong id="result-coins">+0</strong>
+            </div>
+            <div class="reward-row">
+              <span>Mobs Deployed</span>
+              <strong id="result-mobs">0</strong>
+            </div>
+            <div class="reward-row">
+              <span>Best Multiplier</span>
+              <strong id="result-peak">0</strong>
+            </div>
+          </div>
+          <div class="modal-actions">
+            <button id="btn-next" class="primary-btn">NEXT LEVEL</button>
+            <button id="btn-home" class="secondary-btn">UPGRADE ARMORY</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
