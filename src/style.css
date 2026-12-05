@@ -1,12 +1,12 @@
 :root {
-  --bg: #0b1120;
-  --card: rgba(15, 23, 42, 0.92);
-  --card-border: rgba(148, 163, 184, 0.22);
+  --bg: #eab652;
+  --card: rgba(24, 34, 54, 0.94);
+  --card-border: rgba(255, 255, 255, 0.22);
   --primary: #38bdf8;
   --primary-dark: #0284c7;
   --gold: #fbbf24;
-  --text: #f8fafc;
-  --muted: #94a3b8;
+  --text: #ffffff;
+  --muted: #cbd5e1;
   --danger: #ef4444;
   --success: #22c55e;
 }

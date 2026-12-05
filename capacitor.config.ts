@@ -5,7 +5,7 @@ const config: CapacitorConfig = {
   appName: 'Mob Rush',
   webDir: 'dist',
   android: {
-    backgroundColor: '#0f172a',
+    backgroundColor: '#eab652',
     allowMixedContent: false,
   },
   plugins: {

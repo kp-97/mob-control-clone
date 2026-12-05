@@ -58,6 +58,7 @@ export interface Mob {
   speed: number;
   radius: number;
   isChampion: boolean;
+  isBoss?: boolean;
   passedGates: Set<number>;
   animPhase: number;
   hitFlash: number;
@@ -67,6 +68,7 @@ export interface Mob {
 }
 
 export type GateOp = 'mul' | 'add' | 'sub';
+export type GateStyle = 'purple' | 'blue' | 'gold' | 'red';
 
 export interface Gate {
   id: number;
@@ -76,6 +78,7 @@ export interface Gate {
   height: number;
   op: GateOp;
   value: number;
+  style: GateStyle;
   moveMinX?: number;
   moveMaxX?: number;
   moveSpeed?: number;
@@ -89,14 +92,32 @@ export interface Obstacle {
   y: number;
   width: number;
   height: number;
+  kind: 'fence' | 'block';
   moveMinX?: number;
   moveMaxX?: number;
   moveSpeed?: number;
   moveDir?: number;
 }
 
+export type CrateKind = 'chest' | 'turret' | 'golem';
+
+export interface Crate {
+  id: number;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  hp: number;
+  maxHp: number;
+  kind: CrateKind;
+  rewardCoins: number;
+  rewardMobs: number;
+  spawnsChampion?: boolean;
+  hitFlash: number;
+}
+
 export interface BoostPad {
-  x: number; // center x
+  x: number;
   y: number;
   width: number;
   height: number;
@@ -116,6 +137,14 @@ export interface Tower {
   giantChance: number;
   isMain: boolean;
   hitFlash: number;
+}
+
+export interface DesertProp {
+  x: number; // arena-relative x (can be outside LANE_LEFT / LANE_RIGHT)
+  y: number;
+  kind: 'cactus' | 'rock' | 'bush';
+  scale: number;
+  variant: number;
 }
 
 export interface Particle {
@@ -146,7 +175,10 @@ export interface LevelConfig {
   towers: Omit<Tower, 'hitFlash'>[];
   gates: Omit<Gate, 'pulse'>[];
   obstacles: Obstacle[];
+  crates: Omit<Crate, 'hitFlash'>[];
   boostPads: BoostPad[];
+  props: DesertProp[];
+  initialRedClusters: { x: number; y: number; w: number; h: number; count: number; bossHp?: number }[];
   rewardCoins: number;
 }
 
